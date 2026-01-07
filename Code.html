@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Borrow Lend App</title>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+    }
+    nav {
+      background: #eee;
+      padding: 10px;
+    }
+    nav button {
+      margin-right: 10px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .container {
+      padding: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const App = () => {
+      const [page, setPage] = React.useState("home");
+
+      return (
+        <>
+          <nav>
+            <button onClick={() => setPage("home")}>Home</button>
+            <button onClick={() => setPage("login")}>Login</button>
+            <button onClick={() => setPage("register")}>Register</button>
+            <button onClick={() => setPage("add")}>Add Item</button>
+            <button onClick={() => setPage("profile")}>Profile</button>
+          </nav>
+
+          <div className="container">
+            {page === "home" && (
+              <>
+                <h1>Welcome to Borrow-Lend App</h1>
+                <p>Borrow and lend items easily.</p>
+              </>
+            )}
+
+            {page === "login" && (
+              <>
+                <h1>Login</h1>
+                <input placeholder="Email" /><br /><br />
+                <input type="password" placeholder="Password" /><br /><br />
+                <button>Login</button>
+              </>
+            )}
+
+            {page === "register" && (
+              <>
+                <h1>Register</h1>
+                <input placeholder="Name" /><br /><br />
+                <input placeholder="Email" /><br /><br />
+                <input type="password" placeholder="Password" /><br /><br />
+                <button>Register</button>
+              </>
+            )}
+
+            {page === "add" && (
+              <>
+                <h1>Add Item</h1>
+                <input placeholder="Item Name" /><br /><br />
+                <textarea placeholder="Description"></textarea><br /><br />
+                <button>Add</button>
+              </>
+            )}
+
+            {page === "profile" && (
+              <>
+                <h1>Profile</h1>
+                <p>Name: Demo User</p>
+                <p>Email: demo@gmail.com</p>
+              </>
+            )}
+          </div>
+        </>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>

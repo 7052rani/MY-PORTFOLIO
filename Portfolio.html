@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Rani Rajput</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /*UI/UX IMPROVEMENTS */
+    
+    /* 1. Reset & Global Styles (Improved Font, Colors, Spacing) */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --primary-color: #00C4CC; /* Vibrant Cyan/Turquoise Accent */
+      --secondary-color: #0099A0; /* Darker Cyan for Hover */
+      --bg-dark: #2e3033; /* Darker Background */
+      --bg-medium: #061021; /* Slightly lighter background for sections */
+      --text-light: #EEEEEE; /* Off-White for text */
+      --text-dark: #222831;
+      --header-height: 4.5rem;
+    }
+
+    body { 
+      font-family: 'Poppins', sans-serif; /* Modern Font */
+      line-height: 1.7; /* Improved readability */
+      background: var(--bg-dark); 
+      color: var(--text-light); 
+      overflow-x: hidden; /* Prevent horizontal scroll on some mobile devices */
+      font-size: 1.1rem; /* Slightly larger base font */
+    }
+
+    /* 2. Header & Navigation */
+    header {
+      background: var(--bg-dark);
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); /* Subtle shadow for depth */
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+    }
+    nav { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+    }
+    nav h2 { font-weight: 700; font-size: 1.8rem; }
+    nav a { 
+      color: var(--text-light); 
+      margin-left: 1.5rem; 
+      text-decoration: none; 
+      font-weight: 400;
+      position: relative;
+    }
+    nav a::after { /* Underline effect */
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: var(--primary-color);
+      left: 0;
+      bottom: -5px;
+      transition: width 0.3s ease;
+    }
+    nav a:hover::after { width: 100%; }
+    nav a:hover { color: var(--primary-color); }
+
+    /* 3. Layout & Headings */
+    .container { width: 90%; max-width: 1200px; margin: auto; padding: 2rem 0; }
+    section { padding: 5rem 0; text-align: center; } /* Increased padding for better separation */
+    section:nth-child(even) { background: var(--bg-medium); } /* Alternate background for sections */
+
+    h1 { font-size: 3rem; margin-bottom: 0.5rem; font-weight: 700; }
+    h2 { 
+      font-size: 2.5rem; 
+      margin-bottom: 3rem; 
+      position: relative;
+      display: inline-block;
+    }
+    h2::after { /* Decorative underline for H2 */
+      content: '';
+      position: absolute;
+      width: 50%;
+      height: 4px;
+      background: var(--primary-color);
+      left: 25%;
+      bottom: -10px;
+      border-radius: 2px;
+    }
+    h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+    
+    .text-accent { color: var(--primary-color); } /* Centralize accent color */
+    
+    /* 4. Buttons */
+    .btn { 
+      display: inline-block; 
+      padding: 12px 25px; 
+      margin-top: 1.5rem; 
+      border: 2px solid var(--primary-color); /* Border for emphasis */
+      background: var(--primary-color); 
+      color: var(--text-dark); 
+      border-radius: 50px; /* Pill shape */
+      text-decoration: none; 
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 196, 204, 0.4);
+    }
+    .btn:hover { 
+      background: transparent; 
+      color: var(--primary-color); 
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6);
+    }
+
+    /* 5. Hero */
+    .hero { 
+      padding: 6rem 0; /* More vertical space */
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* Two columns for desktop */
+      gap: 3rem;
+      align-items: center; 
+      text-align: left; /* Text alignment change */
+    }
+    .hero-text { padding-right: 2rem; }
+    .hero-image { text-align: center; }
+    .hero img { 
+      width: 300px; /* Larger image */
+      height: 300px;
+      object-fit: cover;
+      border-radius: 50%; 
+      margin-bottom: 0;
+      border: 6px solid var(--primary-color); /* Eye-catching border */
+      box-shadow: 0 0 20px rgba(0, 196, 204, 0.5);
+    }
+    /* Mobile adjustment for Hero */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 4rem; }
+      .hero-image { order: -1; } /* Image on top on mobile */
+      .hero img { margin-bottom: 2rem; width: 200px; height: 200px;}
+      .hero-text { padding-right: 0; }
+    }
+
+    /* 6. About */
+    #about p { max-width: 800px; margin: 0 auto; font-size: 1.15rem; }
+
+    /* 7. Projects */
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+    .project-card {
+      background: var(--text-light); 
+      color: var(--text-dark); /* Dark text on light card */
+      padding: 1.5rem; 
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2); 
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      text-align: left;
+    }
+    .project-card:hover { 
+      transform: translateY(-8px); 
+      box-shadow: 0 15px 30px rgba(0, 196, 204, 0.4); 
+    }
+     .project-card img {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+    .project-card h3 { color: var(--primary-color); font-weight: 600; margin-bottom: 0.5rem;}
+    .project-card p { font-size: 1rem; }
+
+    /* 8. Technical Skills (Linear Bars) */
+    .skills-bar { max-width: 700px; margin: 0 auto; text-align: left; }
+    .skill { margin: 1.5rem 0; }
+    .skill p { margin-bottom: 0.5rem; font-weight: 600; font-size: 1.1rem; }
+    .bar {
+      background: var(--bg-medium);
+      border-radius: 25px;
+      overflow: hidden;
+      height: 30px; /* Taller bar */
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+    .fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      color: var(--text-dark); /* Darker text for visibility */
+      text-align: right;
+      padding-right: 15px;
+      line-height: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 25px; /* Full rounding */
+      transition: width 2s ease-in-out;
+    }
+    .skill-text-white { color: var(--text-light) !important; }
+
+    /* 9. Professional Skills (Circular) */
+    .skills-circle {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3rem; /* Increased gap */
+      margin-top: 3rem;
+    }
+    .skill-circle {
+      position: relative;
+      width: 140px; /* Larger circle */
+      height: 140px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-dark); /* Dark background for the circle itself */
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .skill-circle svg {
+      transform: rotate(-90deg);
+      width: 100%;
+      height: 100%;
+    }
+
+    .skill-circle circle {
+      fill: none;
+      stroke-linecap: round;
+      stroke-width: 10; /* Inner stroke thickness */
+    }
+
+    .skill-circle .bg {
+      stroke: var(--bg-medium); /* Darker background stroke */
+    }
+
+    .skill-circle .progress {
+      stroke: var(--primary-color); /* Default stroke for progress, gradient defined in HTML */
+      stroke-dasharray: 314; /* Circumference of circle with r=50 and stroke-width=10 */
+      stroke-dashoffset: 314;
+      transition: stroke-dashoffset 2s ease-in-out;
+    }
+
+    .skill-circle .skill-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-weight: 600;
+      font-size: 14px;
+      text-align: center;
+      color: var(--text-light); /* Ensure text is visible */
+    }
+    .skill-circle .skill-text .percent { font-size: 2rem; font-weight: 700; color: var(--primary-color); }
+
+    /* 10. Contact */
+    form { max-width: 650px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; }
+    input, textarea { 
+      padding: 15px; 
+      border: 1px solid var(--bg-medium); 
+      border-radius: 8px; 
+      background: var(--bg-medium);
+      color: var(--text-light);
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    input:focus, textarea:focus { 
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 5px rgba(0, 196, 204, 0.5);
+    }
+    textarea { resize: vertical; }
+
+    /* 11. Footer & Social Links */
+    footer { 
+      background: var(--bg-dark); 
+      color: var(--text-light); 
+      text-align: center; 
+      padding: 3rem 1rem; 
+      border-top: 1px solid var(--bg-medium);
+    }
+    footer p { margin-bottom: 1.5rem; font-size: 1rem; }
+    .social-links { margin-top: 10px; }
+    .social-links a {
+      color: var(--text-light);
+      margin: 0 15px;
+      font-size: 28px; /* Larger icons */
+      transition: color 0.3s;
+    }
+    .social-links a:hover { color: var(--primary-color); transform: scale(1.1); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <h2>Rani Rajput <span class="text-accent">.</span></h2>
+      <div>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero container" id="home">
+    <div class="hero-text">
+      <p style="font-weight: 300; text-align: center;">Hello World, I'm</p>
+      <h1 style="text-align: center;">Rani Rajput <span class="text-accent">.</span></h1>
+      <h3 style="text-align: center;">Full Stack Python Developer</h3>
+      <p style="margin-top: 1.5rem; text-align: center;">I build scalable, high-performance web applications, leveraging Python for the backend and modern JavaScript for dynamic frontends.</p>
+      <div style="text-align: center;">
+        <a href="#projects" class="btn">View Projects <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="C:\Users\Dell\Desktop\My Portfolio\Profile.jpg" alt="Rani Rajput">
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="about" class="container">
+    <h2>About Me</h2>
+    <p>
+      Hello! I’m Rani Rajput, a dedicated Full Stack Developer with a strong passion for building innovative, scalable, and user-centric web applications. I focus on writing clean, efficient, and maintainable code that bridges functionality with seamless user experience.
+
+I possess solid expertise in Python and C++ for developing robust backend systems, along with HTML, CSS, and JavaScript for creating responsive and interactive front-end interfaces.
+    </p>
+    <p style="margin-top: 1rem;">
+      Driven by curiosity and continuous improvement, I actively explore new technologies, frameworks, and development practices to enhance my technical proficiency and deliver high-quality digital solutions. My goal is to contribute to meaningful projects that make a real-world impact through the power of technology
+    </p>
+  </section>
+
+  <hr>
+
+  <section id="projects" class="container">
+    <h2>My Work</h2>
+    <div class="projects">
+      <div class="project-card">
+        <img src="C:\Users\Dell\Desktop\Web development Coding\IMAGE\bmi.webp" alt="Project 1">
+        <h3>BMI Calculator</h3>
+        <p>The BMI Calculator is a simple  project designed to help users determine their body mass index based on their height and weight. It classifies the user's BMI into different health categories — such as Underweight, Normal weight, Overweight, and Obesity — according to standard WHO guidelines.</p>
+        <a href="https://legendary-pithivier-c71fca.netlify.app/" class="text-accent" style="text-decoration: none; font-size: 0.9rem; display: block; margin-top: 10px;">View Live Project &rarr;</a>
+      </div>
+      <div class="project-card">
+        <img src="C:\Users\Dell\Desktop\My Portfolio\Rock.jpg" alt="Project 2">
+        <h3>Rock Paper Scissors Game</h3>
+        <p>Rock-Paper-Scissors is a simple game where two players choose between Rock, Paper, or Scissors. Rock beats Scissors, Scissors cut Paper, and Paper covers Rock. If both players choose the same option, the result is a draw. It’s commonly used for quick decisions and fun.</p>
+        <a href="https://heroic-brigadeiros-a872fc.netlify.app/" class="text-accent" style="text-decoration: none; font-size: 0.9rem; display: block; margin-top: 10px;">View Live Project &rarr;</a>
+      </div>
+      <div class="project-card">
+        <img src="C:\Users\Dell\Desktop\My Portfolio\ComplainSolve.jpg" alt="Project 3">
+        <h3> Students Complaint Registartion System</h3>
+        <p>A web-based platform that allows students to submit complaints online, track their status, and communicate with administrators. It streamlines complaint management, reduces paperwork, and ensures faster, transparent issue resolution within the institution.</p>
+        <a href="    " class="text-accent" style="text-decoration: none; font-size: 0.9rem; display: block; margin-top: 10px;">View Live Project &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="skills" class="container">
+    <h2>Skills & Expertise</h2>
+    
+    <h3 class="text-accent" style="margin-bottom: 2rem;">Technical Proficiency</h3>
+    <div class="skills-bar">
+      <div class="skill">
+        <p>HTML5</p>
+        <div class="bar"><div class="fill" data-percent="80">0%</div></div>
+      </div>
+      <div class="skill">
+        <p>JavaScript</p>
+        <div class="bar"><div class="fill" data-percent="75">0%</div></div>
+      </div>
+      <div class="skill">
+        <p>CSS</p>
+        <div class="bar"><div class="fill" data-percent="70">0%</div></div>
+      </div>
+      <div class="skill">
+        <p>Pyhton</p>
+        <div class="bar"><div class="fill" data-percent="65">0%</div></div>
+      </div>
+      <div class="skill">
+        <p>C++</p>
+        <div class="bar"><div class="fill" data-percent="60">0%</div></div>
+      </div>
+    </div>
+
+    <h3 class="text-accent" style="margin-top:4rem; margin-bottom: 2rem;">Professional Competencies</h3>
+    <div class="skills-circle">
+      
+      <svg width="0" height="0" style="position:absolute; visibility:hidden;">
+        <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--primary-color)"/>
+                <stop offset="100%" stop-color="var(--secondary-color)"/>
+            </linearGradient>
+        </defs>
+      </svg>
+      
+      <div class="skill-circle" data-percent="73">
+        <svg>
+          <circle class="bg" cx="70" cy="70" r="60"></circle>
+          <circle class="progress" cx="70" cy="70" r="60" stroke="url(#grad)"></circle>
+        </svg>
+        <div class="skill-text"><span class="percent">0</span><br>Communication</div>
+      </div>
+
+      <div class="skill-circle" data-percent="81">
+        <svg>
+          <circle class="bg" cx="70" cy="70" r="60"></circle>
+          <circle class="progress" cx="70" cy="70" r="60" stroke="url(#grad)"></circle>
+        </svg>
+        <div class="skill-text"><span class="percent">0</span><br>Creativity</div>
+      </div>
+
+      <div class="skill-circle" data-percent="84">
+        <svg>
+          <circle class="bg" cx="70" cy="70" r="60"></circle>
+          <circle class="progress" cx="70" cy="70" r="60" stroke="url(#grad)"></circle>
+        </svg>
+        <div class="skill-text"><span class="percent">0</span><br>Teamwork</div>
+      </div>
+
+      <div class="skill-circle" data-percent="70">
+        <svg>
+          <circle class="bg" cx="70" cy="70" r="60"></circle>
+          <circle class="progress" cx="70" cy="70" r="60" stroke="url(#grad)"></circle>
+        </svg>
+        <div class="skill-text"><span class="percent">0</span><br>Problem Solving</div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+    <section id="contact" class="fade-in">
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="contact-container">
+      <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+        I'm always interested in hearing about new projects and opportunities. 
+        Whether you have a question or just want to say hi, feel free to reach out!
+      </p>
+      <form class="contact-form" id="contactForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" class="form-control" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          Send Message <i class="fas fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>Email: <a href="mailto:240598@kit.ac.in" class="text-accent" style="text-decoration: none;">240598@kit.ac.in</a></p>
+    <div class="social-links">
+      <a href="https://www.linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="https://www.github.com" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://www.twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+    <p style="margin-top: 2rem; font-size: 0.85rem;">&copy; 2025 Rani Rajput. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // 💡 Animate Linear Bars
+    const fills = document.querySelectorAll('.fill');
+    
+    // Intersection Observer to start animation when in view
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+    
+    const skillObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const fill = entry.target;
+          const percent = fill.getAttribute('data-percent');
+          
+          fill.style.width = '0%';
+          let count = 0;
+          const interval = setInterval(() => {
+            if(count >= percent){
+              clearInterval(interval);
+              fill.textContent = percent + '%';
+              fill.style.width = percent + '%'; // Ensure final width is set
+            } else {
+              count++;
+              fill.textContent = count + '%';
+              fill.style.width = count + '%';
+            }
+          }, 15); // Faster animation
+
+          observer.unobserve(fill); // Stop observing once animated
+        }
+      });
+    }, observerOptions);
+
+    fills.forEach(fill => {
+      skillObserver.observe(fill);
+    });
+
+
+    // 💡 Animate Circular Progress
+    const skillCircles = document.querySelectorAll('.skill-circle');
+    
+    // Re-initialize for circles to use new radius (r=60)
+    skillCircles.forEach(circle => {
+      const progress = circle.querySelector('.progress');
+      const radius = 60; // r="60" in HTML
+      const circumference = 2 * Math.PI * radius; // 376.99 (approx)
+      progress.style.strokeDasharray = circumference;
+      progress.style.strokeDashoffset = circumference;
+      
+      const circleObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const percent = entry.target.getAttribute('data-percent');
+            const offset = circumference - (percent / 100) * circumference;
+            
+            // Animate the circle
+            entry.target.querySelector('.progress').style.strokeDashoffset = offset;
+
+            // Animate the text counter
+            const percentText = entry.target.querySelector('.percent');
+            let count = 0;
+            const interval = setInterval(() => {
+              if(count >= percent){
+                clearInterval(interval);
+              } else {
+                count++;
+                percentText.textContent = count;
+              }
+            }, 15);
+            
+            circleObserver.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+      
+      circleObserver.observe(circle);
+    });
+  </script>
+
+</body>
+</html>
